@@ -2,6 +2,14 @@
 
 ## DFT: wave function 대신 electron density를 물리량으로 사용 { data-toc-label="Electron Density" }
 
+- Schrödinger equation의 근사 해를 구하는 방법은 무엇을 계산하는가에 따라 나눌 수 있다.
+
+    | | DFT | Wave-function-based method |
+    | --- | --- | --- |
+    | 계산 대상 | Electron density | 전체 전자의 wave function |
+    | 정확도 | 사용한 근사에 따라 제한됨 | 계산 수준을 높이면 정확한 해에 수렴 |
+    | 계산 비용 | 비교적 작음 → 더 큰 시스템에 사용 | 정확도를 높일수록 급격히 증가 → 주로 작은 분자에 사용 |
+
 - **Electron density**: 전자 N개에 대한 정보가 모두 담김 (3N 차원 → 3차원)
 
     $$n(r)=N\int\cdots\int\left|\varphi(r,r_2,\dots,r_N)\right|^2\,dr_2\cdots dr_N$$
@@ -50,6 +58,22 @@ $$\left[-\frac{\hbar^2}{2m}\nabla^2+V_{ext}(r)+V_H(r)+V_{XC}(r)\right]\varphi_i(
 - **Exchange-correlation Potential**, $V_{XC}(r)$ : 전자들의 양자역학적 상호작용
 - **Single Electron Wavefunction**, $\varphi_i$ : 특정 전자 하나의 상태를 기술
 
+### Basis Set
+
+- 컴퓨터로 Kohn-Sham 방정식을 풀기 위해 $\varphi_i$ 를 정해진 함수 K개의 합으로 표현한다.
+
+    $$\varphi_i(r)=\sum_{j=1}^{K}\alpha_{i,j}\,b_j(r)$$
+
+- **Basis set**: 사용하는 함수들의 집합 $\lbrace b_1,b_2,\dots,b_K\rbrace$
+- K가 클수록 정확하지만 계산량도 늘어난다. → K를 키워도 결과가 더 이상 변하지 않으면 수렴(converged)했다고 한다.
+
+| | Localized function | Periodic function |
+| --- | --- | --- |
+| 특징 | 원자에서 멀어지면 0으로 감소 | 일정한 간격으로 반복 |
+| 적합한 대상 | 고립된 분자 | 결정과 같은 bulk 물질 |
+
+- Periodic function으로 plane wave를 사용하는 DFT를 **plane-wave DFT**라고 하며, [VASP](vasp.md)가 이 방식을 사용한다.
+
 ### Kohn-Sham Scheme (Self-Consistency Scheme)
 
 1. **Step 1**: 초기 $n(r)$ 설정 (전자 밀도 예측 값을 input으로 사용)
@@ -59,14 +83,26 @@ $$\left[-\frac{\hbar^2}{2m}\nabla^2+V_{ext}(r)+V_H(r)+V_{XC}(r)\right]\varphi_i(
     - If new $n(r)$ ≠ initial $n(r)$ : 새로운 $n(r)$ 설정하여 앞의 과정 반복
     - If new $n(r)$ = initial $n(r)$ : $n(r)$ = stable ground state density → 최종적으로 바닥상태 전자밀도를 얻음
 
+## 바닥상태 전자밀도 구하는 이유: 원자에 작용하는 힘을 쉽게 계산 가능 { #ionic-forces data-toc-label="원자에 작용하는 힘" }
+
+- 원자가 받는 힘 (ionic forces)을 계산하여 가장 안정적인 구조 (ionic ground state)를 도출할 수 있다.
+- 안정된 구조에서 원자의 위치를 변화시킴 → 주변에 있는 다른 원자들이 어떤 힘을 받는지 계산 → 물질의 특성 예측 가능
+
+> 'Atomic'이 아니라 'ionic'이라는 표현을 사용하는 이유: DFT 계산에서는 최외각 전자를 주요하게 다루기 때문에, 최외각 전자를 제외한 나머지 원자핵 + 안쪽 전자를 'ion'으로 구분하여 표현한다.
+
 ## Exchange-Correlation Functional: 근사가 필요한 항 { data-toc-label="Exchange-Correlation Functional" }
 
-- Kohn-Sham 방정식을 풀려면 $V_{XC}(r)$ 이 필요하고, $V_{XC}(r)$ 은 $E_{xc}$ 로부터 정의된다.
+### Exchange와 Correlation { #exchange-correlation }
 
-    $$V_{XC}(r)=\frac{\delta E_{xc}[n]}{\delta n(r)}$$
+- $V_H(r)$ 은 전자 간 반발력을 평균으로만 계산한다. 여기서 빠진 효과를 $E_{xc}$ 로 반영한다.
+- **Exchange**: spin이 같은 전자들이 같은 위치에 있을 수 없어서 생기는 효과 (Pauli exclusion principle)
+- **Correlation**: 전자들이 서로 반발하여 피해 다니기 때문에 생기는 효과
+- **Hartree-Fock method** (wave function을 계산하는 기본적인 방법)와 DFT의 비교
 
-- Hohenberg-Kohn 정리는 정확한 functional이 존재한다는 것만 보장하고, 그 형태는 알려주지 않는다. → 근사 필요
-- $V_H(r)$ 에는 전자가 자기 자신과 반발하는 비물리적인 항(self-interaction)이 포함되는데, 이에 대한 보정도 $V_{XC}(r)$ 에 들어간다.
+    | | Exchange | Correlation |
+    | --- | --- | --- |
+    | Hartree-Fock | 정확하게 계산 | 반영하지 않음 |
+    | DFT | 근사 | 근사 |
 
 ### LDA (Local Density Approximation)
 
@@ -86,18 +122,11 @@ $$\left[-\frac{\hbar^2}{2m}\nabla^2+V_{ext}(r)+V_H(r)+V_{XC}(r)\right]\varphi_i(
 
 ### Hybrid Functional
 
-- [Hartree-Fock](quantum-chemistry.md#hartree-fock-method) 방식으로 계산한 exact exchange를 일부 섞은 functional이다.
+- [Hartree-Fock](#exchange-correlation) 방식으로 계산한 exact exchange를 일부 섞은 functional이다.
 - 대표적으로 B3LYP가 있으며, 분자 계산에 많이 사용된다.
 - 주기 함수를 사용하는 고체 계산에서는 exact exchange의 계산 비용이 크다.
 
 > 같은 구조라도 functional에 따라 결과가 달라지므로, DFT 계산 결과를 제시할 때는 사용한 functional을 함께 밝혀야 한다.
-
-## 바닥상태 전자밀도 구하는 이유: 원자에 작용하는 힘을 쉽게 계산 가능 { #ionic-forces data-toc-label="원자에 작용하는 힘" }
-
-- 원자가 받는 힘 (ionic forces)을 계산하여 가장 안정적인 구조 (ionic ground state)를 도출할 수 있다.
-- 안정된 구조에서 원자의 위치를 변화시킴 → 주변에 있는 다른 원자들이 어떤 힘을 받는지 계산 → 물질의 특성 예측 가능
-
-> 'Atomic'이 아니라 'ionic'이라는 표현을 사용하는 이유: DFT 계산에서는 최외각 전자를 주요하게 다루기 때문에, 최외각 전자를 제외한 나머지 원자핵 + 안쪽 전자를 'ion'으로 구분하여 표현한다.
 
 ## DFT의 한계
 

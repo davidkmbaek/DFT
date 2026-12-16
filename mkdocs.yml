@@ -10,7 +10,6 @@ nav:
   - 홈: index.md
   - 다체 문제: many-particle.md
   - DFT 이론: dft.md
-  - 양자화학 방법: quantum-chemistry.md
   - VASP: vasp.md
   - 참고문헌: references.md
 
