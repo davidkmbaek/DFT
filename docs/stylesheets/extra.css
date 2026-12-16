@@ -1,0 +1,11 @@
+/* 한글이 단어 중간에서 줄바꿈되지 않도록 */
+.md-typeset {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 좁은 화면에서 긴 수식은 가로 스크롤 */
+.md-typeset div.arithmatex {
+  overflow-x: auto;
+  overflow-y: hidden;
+}

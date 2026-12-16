@@ -1,0 +1,84 @@
+# Zensical 설정 파일 (MkDocs 형식을 그대로 사용)
+site_name: DFT 기초 정리
+site_description: 밀도범함수이론(DFT) 기초와 VASP 계산 학습 노트
+site_url: https://davidkmbaek.github.io/DFT/
+repo_url: https://github.com/davidkmbaek/DFT
+repo_name: davidkmbaek/DFT
+
+# 상단 툴바(탭)와 페이지 순서. 새 페이지를 만들면 여기에 추가한다.
+nav:
+  - 홈: index.md
+  - 다체 문제: many-particle.md
+  - DFT 이론:
+      - dft/index.md
+      - Electron Density: dft/electron-density.md
+      - Hohenberg-Kohn 정리: dft/hohenberg-kohn.md
+      - Energy Functional: dft/energy-functional.md
+      - Kohn-Sham 방정식: dft/kohn-sham.md
+      - 원자에 작용하는 힘: dft/ionic-forces.md
+  - VASP: vasp.md
+  - 참고문헌: references.md
+
+theme:
+  name: material
+  language: ko
+  font:
+    text: Noto Sans KR
+    code: JetBrains Mono
+  icon:
+    logo: material/atom
+    repo: fontawesome/brands/github
+  features:
+    - navigation.tabs          # 상단 툴바
+    - navigation.tabs.sticky   # 스크롤해도 툴바 유지
+    - navigation.indexes
+    - navigation.footer        # 이전/다음 페이지 링크
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: 어두운 화면으로 전환
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: 밝은 화면으로 전환
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.arithmatex:       # $...$, $$...$$ 수식
+      generic: true
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+# 참고용 PDF가 실수로 docs/에 들어가도 사이트에는 포함되지 않도록 한다.
+exclude_docs: |
+  *.pdf
+
+validation:
+  omitted_files: warn
+  links:
+    anchors: warn
