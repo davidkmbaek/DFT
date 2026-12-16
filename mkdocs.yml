@@ -9,13 +9,8 @@ repo_name: davidkmbaek/DFT
 nav:
   - 홈: index.md
   - 다체 문제: many-particle.md
-  - DFT 이론:
-      - dft/index.md
-      - Electron Density: dft/electron-density.md
-      - Hohenberg-Kohn 정리: dft/hohenberg-kohn.md
-      - Energy Functional: dft/energy-functional.md
-      - Kohn-Sham 방정식: dft/kohn-sham.md
-      - 원자에 작용하는 힘: dft/ionic-forces.md
+  - DFT 이론: dft.md
+  - 양자화학 방법: quantum-chemistry.md
   - VASP: vasp.md
   - 참고문헌: references.md
 
