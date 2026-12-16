@@ -11,3 +11,13 @@
   overflow-x: auto;
   overflow-y: hidden;
 }
+
+/* 큰 제목(##)이 바뀔 때 위쪽 간격을 넓혀 내용을 구분 */
+.md-typeset h2 {
+  margin-top: 6.4em; /* 기본값 1.6em의 4배 */
+}
+
+/* 페이지 제목 바로 아래의 첫 번째 큰 제목은 기본 간격 유지 */
+.md-typeset h1 + h2 {
+  margin-top: 1.6em;
+}
