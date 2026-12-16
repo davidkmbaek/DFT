@@ -1,8 +1,7 @@
 # Density Functional Theory (DFT)
 
-## Electron Density { #dft-wave-function-electron-density }
+## DFT: wave function 대신 electron density를 물리량으로 사용 { data-toc-label="Electron Density" }
 
-- DFT는 wave function 대신 electron density를 물리량으로 사용한다.
 - **Electron density**: 전자 N개에 대한 정보가 모두 담김 (3N 차원 → 3차원)
 
     $$n(r)=N\int\cdots\int\left|\varphi(r,r_2,\dots,r_N)\right|^2\,dr_2\cdots dr_N$$
@@ -17,9 +16,8 @@
 
     - 2를 곱해주는 이유: 하나의 오비탈에 spin 방향이 다른 전자 2개 존재하는 것을 반영
 
-## Hohenberg-Kohn Theorem { #hohenberg-kohn-theorem-dft }
+## Hohenberg-Kohn theorem: DFT의 기초가 되는 정리 { data-toc-label="Hohenberg-Kohn Theorem" }
 
-- DFT의 기초가 되는 정리이다.
 - **제1정리**: total ground state energy를 전자 밀도에 대한 함수로 표현 가능하다.
 
     $$E=E[n(r)]$$
@@ -28,9 +26,7 @@
 
     $$E[n(r)]\ge E_0[n_0(r)]$$
 
-## Energy Functional
-
-- 시스템의 전체 에너지 상태를 나타내는 범함수이다.
+## Energy Functional: 시스템의 전체 에너지 상태를 나타내는 범함수 { data-toc-label="Energy Functional" }
 
 $$E[\lbrace\varphi_i\rbrace]=E_{known}[\lbrace\varphi_i\rbrace]+E_{xc}[\lbrace\varphi_i\rbrace]$$
 
@@ -44,9 +40,7 @@ $$E[\lbrace\varphi_i\rbrace]=E_{known}[\lbrace\varphi_i\rbrace]+E_{xc}[\lbrace\v
     - LDA (Local Density Approximation)
     - GGA (Generalized Gradient Approximation)
 
-## Kohn-Sham Equation
-
-- 앞선 가정과 정리를 반영한 식이다.
+## Kohn-Sham Equation: 앞선 가정과 정리를 반영한 식 { data-toc-label="Kohn-Sham Equation" }
 
 $$\left[-\frac{\hbar^2}{2m}\nabla^2+V_{ext}(r)+V_H(r)+V_{XC}(r)\right]\varphi_i(r)=\epsilon_i\varphi_i(r)$$
 
@@ -65,7 +59,7 @@ $$\left[-\frac{\hbar^2}{2m}\nabla^2+V_{ext}(r)+V_H(r)+V_{XC}(r)\right]\varphi_i(
     - If new $n(r)$ ≠ initial $n(r)$ : 새로운 $n(r)$ 설정하여 앞의 과정 반복
     - If new $n(r)$ = initial $n(r)$ : $n(r)$ = stable ground state density → 최종적으로 바닥상태 전자밀도를 얻음
 
-## Exchange-Correlation Functional
+## Exchange-Correlation Functional: 근사가 필요한 항 { data-toc-label="Exchange-Correlation Functional" }
 
 - Kohn-Sham 방정식을 풀려면 $V_{XC}(r)$ 이 필요하고, $V_{XC}(r)$ 은 $E_{xc}$ 로부터 정의된다.
 
@@ -98,9 +92,8 @@ $$\left[-\frac{\hbar^2}{2m}\nabla^2+V_{ext}(r)+V_H(r)+V_{XC}(r)\right]\varphi_i(
 
 > 같은 구조라도 functional에 따라 결과가 달라지므로, DFT 계산 결과를 제시할 때는 사용한 functional을 함께 밝혀야 한다.
 
-## 원자에 작용하는 힘 { #ionic-forces }
+## 바닥상태 전자밀도 구하는 이유: 원자에 작용하는 힘을 쉽게 계산 가능 { #ionic-forces data-toc-label="원자에 작용하는 힘" }
 
-- 바닥상태 전자밀도를 구하면 원자에 작용하는 힘을 쉽게 계산할 수 있다.
 - 원자가 받는 힘 (ionic forces)을 계산하여 가장 안정적인 구조 (ionic ground state)를 도출할 수 있다.
 - 안정된 구조에서 원자의 위치를 변화시킴 → 주변에 있는 다른 원자들이 어떤 힘을 받는지 계산 → 물질의 특성 예측 가능
 
