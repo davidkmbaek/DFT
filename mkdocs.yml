@@ -77,3 +77,6 @@ validation:
   omitted_files: warn
   links:
     anchors: warn
+
+extra:
+  generator: false           # 하단 "Made with Zensical" 문구 숨기기
