@@ -59,7 +59,11 @@ markdown_extensions:
       permalink: true
       toc_depth: 2             # 목차에는 큰 제목(##)까지만 표시
   - pymdownx.details
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:           # ```mermaid 순서도
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.emoji:            # :material-...: 아이콘
       emoji_index: !!python/name:zensical.extensions.emoji.twemoji
       emoji_generator: !!python/name:zensical.extensions.emoji.to_svg

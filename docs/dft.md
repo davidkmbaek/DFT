@@ -95,6 +95,26 @@
 
 ### Kohn-Sham Scheme (Self-Consistency Scheme)
 
+<div class="flow-wide" markdown>
+
+```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 320
+    nodeSpacing: 20
+    rankSpacing: 30
+---
+flowchart LR
+    A["<b>Step 1</b><br/>초기 n(r) 설정"] --> B["<b>Step 2</b><br/>V(r) 계산<br/>Kohn‑Sham 방정식 풀기"]
+    B --> C["<b>Step 3</b><br/>새로운 n(r) 도출"]
+    C --> D{{"<b>Step 4</b><br/>Converged?"}}
+    D -->|"No"| B
+    D -->|"Yes"| E(["바닥상태<br/>전자밀도"])
+```
+
+</div>
+
 - **Step 1**: 초기 $n(r)$ 설정 (전자 밀도 예측 값을 input으로 사용)
 - **Step 2**: $n(r)$ 을 이용해 $V(r)$ 계산하고 Kohn-Sham 방정식 풀기 → 새로운 단일전자 파동함수 $\varphi_i$ 를 도출
 - **Step 3**: $\varphi_i$ 로 새로운 $n(r)$ 을 도출 ( $n(r)=2\sum_i \varphi_i^{\ast}(r)\varphi_i(r)$ 식 이용)

@@ -33,6 +33,21 @@
   font-family: "JetBrains Mono", "Noto Sans KR", monospace;
 }
 
+/* 순서도를 가운데에 표시 */
+.md-typeset div.mermaid {
+  display: flex;
+  justify-content: center;
+}
+
+/* 가로로 긴 순서도는 좁은 화면에서 줄이지 않고 가로 스크롤 */
+.md-typeset .flow-wide {
+  overflow-x: auto;
+}
+
+.md-typeset .flow-wide div.mermaid {
+  min-width: 38rem;
+}
+
 /* ---------- 색 ---------- */
 :root {
   --dft-navy: #232b55;
