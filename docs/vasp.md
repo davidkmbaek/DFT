@@ -81,3 +81,19 @@ LEXCH  = PE                    ← 만들 때 사용한 functional (PE: PBE)
 ZVAL   = 6.000                 ← 직접 계산하는 전자 수
 ENMAX  = 400.000               ← 권장하는 ENCUT 값 (eV)
 ```
+
+## 출력 파일
+
+- 계산을 실행하면 같은 폴더에 자동으로 생성된다.
+
+| 파일 | 내용 |
+| --- | --- |
+| **OUTCAR** | 계산 과정과 결과 전체 (에너지, 힘, 계산 시간 등) |
+| **OSZICAR** | 단계별 에너지와 수렴 과정 요약 |
+| **CONTCAR** | 계산이 끝난 후의 구조 (POSCAR와 같은 형식) |
+| **XDATCAR** | 원자가 움직인 과정 (단계별 구조) |
+| **CHGCAR** | 전자 밀도 |
+| **WAVECAR** | 파동함수 |
+| **DOSCAR** | Density of states |
+| **EIGENVAL** | 각 k-point에서의 전자 에너지 준위 (band structure에 사용) |
+| **vasprun.xml** | 계산 결과 전체를 분석 프로그램이 읽기 쉽게 저장한 파일 |
