@@ -83,7 +83,7 @@ $$\left[-\frac{\hbar^2}{2m}\nabla^2+V_{ext}(r)+V_H(r)+V_{XC}(r)\right]\varphi_i(
     - If new $n(r)$ ≠ initial $n(r)$ : 새로운 $n(r)$ 설정하여 앞의 과정 반복
     - If new $n(r)$ = initial $n(r)$ : $n(r)$ = stable ground state density → 최종적으로 바닥상태 전자밀도를 얻음
 
-## 바닥상태 전자밀도 구하는 이유: 원자에 작용하는 힘을 쉽게 계산 가능 { #ionic-forces data-toc-label="원자에 작용하는 힘" }
+### 바닥상태 전자밀도 구하는 이유: 원자에 작용하는 힘을 쉽게 계산 가능 { #ionic-forces data-toc-label="원자에 작용하는 힘" }
 
 - 원자가 받는 힘 (ionic forces)을 계산하여 가장 안정적인 구조 (ionic ground state)를 도출할 수 있다.
 - 안정된 구조에서 원자의 위치를 변화시킴 → 주변에 있는 다른 원자들이 어떤 힘을 받는지 계산 → 물질의 특성 예측 가능
@@ -126,8 +126,6 @@ $$\left[-\frac{\hbar^2}{2m}\nabla^2+V_{ext}(r)+V_H(r)+V_{XC}(r)\right]\varphi_i(
 - 대표적으로 B3LYP가 있으며, 분자 계산에 많이 사용된다.
 - 주기 함수를 사용하는 고체 계산에서는 exact exchange의 계산 비용이 크다.
 
-> 같은 구조라도 functional에 따라 결과가 달라지므로, DFT 계산 결과를 제시할 때는 사용한 functional을 함께 밝혀야 한다.
-
 ## DFT의 한계
 
 - 정확한 $E_{xc}$ 를 모르기 때문에 실제 DFT 계산 결과는 Schrödinger equation의 정확한 해가 아니다.
@@ -137,5 +135,4 @@ $$\left[-\frac{\hbar^2}{2m}\nabla^2+V_{ext}(r)+V_H(r)+V_{XC}(r)\right]\varphi_i(
 
 - **Excited state (들뜬 상태)**: Hohenberg-Kohn 정리는 ground state에 대한 정리이다. 들뜬 상태도 계산할 수는 있지만 바닥상태만큼의 이론적 근거는 없다.
 - **Band gap**: 반도체와 절연체의 band gap을 실제보다 작게 계산한다. 표준 functional에서는 1 eV가 넘는 오차도 흔하다.
-    - Band gap: 전자가 채워진 가장 높은 상태와 그다음 비어 있는 상태의 에너지 차이
 - **van der Waals 상호작용**: 멀리 떨어진 전자들 사이의 correlation (long-range correlation) 때문에 생기는 약한 인력으로, LDA와 GGA는 이를 제대로 반영하지 못한다.
