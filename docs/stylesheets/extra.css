@@ -12,12 +12,206 @@
   overflow-y: hidden;
 }
 
-/* 큰 제목(##)이 바뀔 때 위쪽 간격을 넓혀 내용을 구분 */
+/* 큰 제목(##)이 바뀔 때 구분선과 간격으로 내용을 구분 */
 .md-typeset h2 {
-  margin-top: 4.8em; /* 기본값 1.6em의 3배 */
+  margin-top: 2.4em;
+  padding-top: 1em;
+  border-top: 0.05rem solid var(--md-default-fg-color--lightest);
 }
 
-/* 페이지 제목 바로 아래의 첫 번째 큰 제목은 기본 간격 유지 */
+/* 페이지 제목 바로 아래의 첫 번째 큰 제목에는 구분선을 넣지 않음 */
 .md-typeset h1 + h2 {
   margin-top: 1.6em;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* 코드 안의 한글은 본문과 같은 글꼴로 표시 */
+.md-typeset code,
+.md-typeset pre,
+.md-typeset kbd {
+  font-family: "JetBrains Mono", "Noto Sans KR", monospace;
+}
+
+/* ---------- 색 ---------- */
+:root {
+  --dft-navy: #232b55;
+  --dft-definition: #3f6fd8;
+  --dft-theorem: #7c4dff;
+  --dft-equation: #00897b;
+  --dft-question: #78849b;
+  --dft-warning: #ef7d00;
+  --dft-icon-definition: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'/></svg>");
+  --dft-icon-theorem: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><circle cx='12' cy='12' r='10'/><path d='m8 12 3 3 5-6'/></svg>");
+  --dft-icon-equation: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M18 7V4H6l6 8-6 8h12v-3'/></svg>");
+}
+
+/* 상단 바 */
+.md-header {
+  color: #fff;
+  background-color: var(--dft-navy);
+}
+
+.md-header .md-tabs {
+  color: #fff;
+}
+
+.md-header .md-tabs__link {
+  opacity: 0.8;
+}
+
+.md-header .md-tabs__item--active .md-tabs__link,
+.md-header .md-tabs__link:hover {
+  opacity: 1;
+}
+
+.md-header .md-tabs__item--active {
+  border-bottom: 0.1rem solid #fff;
+}
+
+.md-header .md-search__button,
+.md-header .md-search__button:hover,
+.md-header .md-search__button:focus {
+  color: #fff;
+}
+
+/* 넓은 화면의 검색창 (좁은 화면에서는 아이콘만 표시) */
+.md-header .md-search__button {
+  background-color: rgb(255 255 255 / 15%);
+}
+
+.md-header .md-search__button:hover,
+.md-header .md-search__button:focus {
+  background-color: rgb(255 255 255 / 25%);
+}
+
+.md-header .md-search__button::before {
+  background-color: #fff;
+}
+
+.md-header .md-search__button::after {
+  background: rgb(255 255 255 / 15%);
+}
+
+/* ---------- 박스 ---------- */
+/* 정의: definition, 정리: theorem, 핵심 식: equation, 주의: warning, 접히는 설명: question */
+/* 테마의 기본 박스 색보다 우선하도록 .md-content를 붙인다. */
+.md-content .md-typeset .admonition,
+.md-content .md-typeset details {
+  --dft-box: var(--dft-definition);
+  font-size: inherit;
+  background-color: color-mix(in srgb, var(--dft-box) 8%, transparent);
+  border-left: 0.2rem solid var(--dft-box);
+  border-radius: 0.2rem 0.4rem 0.4rem 0.2rem;
+}
+
+.md-content .md-typeset .admonition.theorem { --dft-box: var(--dft-theorem); }
+.md-content .md-typeset .admonition.equation { --dft-box: var(--dft-equation); }
+.md-content .md-typeset .admonition.warning { --dft-box: var(--dft-warning); }
+.md-content .md-typeset details.question { --dft-box: var(--dft-question); }
+
+.md-content .md-typeset .admonition > .admonition-title::before,
+.md-content .md-typeset details > summary::before {
+  top: 0.25em;
+  background-color: var(--dft-box);
+}
+
+.md-content .md-typeset details > summary::after {
+  color: var(--dft-box);
+}
+
+.md-content .md-typeset .definition > .admonition-title::before {
+  -webkit-mask-image: var(--dft-icon-definition);
+  mask-image: var(--dft-icon-definition);
+}
+
+.md-content .md-typeset .theorem > .admonition-title::before {
+  -webkit-mask-image: var(--dft-icon-theorem);
+  mask-image: var(--dft-icon-theorem);
+}
+
+.md-content .md-typeset .equation > .admonition-title::before {
+  -webkit-mask-image: var(--dft-icon-equation);
+  mask-image: var(--dft-icon-equation);
+}
+
+/* ---------- 홈 ---------- */
+.md-typeset .home-hero {
+  padding: 2rem 1.6rem;
+  margin-bottom: 1.2rem;
+  text-align: center;
+  background-color: var(--md-accent-fg-color--transparent);
+  border-radius: 0.6rem;
+}
+
+.md-typeset .home-hero h1 {
+  margin-bottom: 0.4em;
+  font-size: 2.2em;
+}
+
+.md-typeset .home-hero .md-button {
+  margin-top: 0.4rem;
+  background-color: var(--dft-navy);
+}
+
+.md-typeset .home-hero > :last-child {
+  margin-bottom: 0;
+}
+
+/* 제목이 정확히 가운데 오도록 링크 기호(¶)를 숨김 */
+.md-typeset .home-hero .headerlink {
+  display: none;
+}
+
+/* 세 단계가 한 줄에 놓이도록 카드 최소 폭을 줄임 */
+.md-typeset .home-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  grid-gap: 0.8rem;
+}
+
+.md-typeset .home-cards > ul > li {
+  position: relative;
+  padding: 1rem;
+}
+
+.md-typeset .home-cards > ul > li:hover,
+.md-typeset .home-cards > ul > li:focus-within {
+  border-color: var(--md-accent-fg-color);
+}
+
+.md-typeset .home-cards .card-icon,
+.md-typeset .home-cards .card-icon svg {
+  display: block;
+  width: 1.6rem;
+  height: 1.6rem;
+  max-height: none;
+  margin: 0;
+  color: var(--md-accent-fg-color);
+}
+
+.md-typeset .home-cards .card-step {
+  position: absolute;
+  top: 0.8rem;
+  right: 1rem;
+  font-size: 1.4em;
+  font-weight: 700;
+  color: var(--md-default-fg-color--lighter);
+}
+
+.md-typeset .home-cards strong a {
+  font-size: 1.15em;
+  text-decoration: none;
+}
+
+/* 어두운 화면에서는 짙은 남색이 잘 보이지 않으므로 밝은 화면에만 적용 */
+[data-md-color-scheme="default"] .md-typeset .home-cards .card-icon svg,
+[data-md-color-scheme="default"] .md-typeset .home-cards strong a {
+  color: var(--dft-navy);
+}
+
+/* 카드 전체를 클릭할 수 있도록 링크 영역을 넓힘 */
+.md-typeset .home-cards strong a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
 }

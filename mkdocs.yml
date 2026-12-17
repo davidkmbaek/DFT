@@ -53,12 +53,16 @@ markdown_extensions:
   - admonition
   - attr_list
   - footnotes
+  - md_in_html                 # 홈 화면 카드
   - tables
   - toc:
       permalink: true
       toc_depth: 2             # 목차에는 큰 제목(##)까지만 표시
   - pymdownx.details
   - pymdownx.superfences
+  - pymdownx.emoji:            # :material-...: 아이콘
+      emoji_index: !!python/name:zensical.extensions.emoji.twemoji
+      emoji_generator: !!python/name:zensical.extensions.emoji.to_svg
   - pymdownx.arithmatex:       # $...$, $$...$$ 수식
       generic: true
 

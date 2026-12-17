@@ -2,7 +2,9 @@
 
 ## Schrödinger Equation: 전자의 상태와 에너지를 구하는 식 { data-toc-label="Schrödinger Equation" }
 
-$$\hat{H}\varphi=E\varphi$$
+!!! equation "핵심 식: Schrödinger equation"
+
+    $$\hat{H}\varphi=E\varphi$$
 
 - 원자나 분자 안에 있는 전자의 상태와 에너지는 Schrödinger equation을 풀어서 구한다.
 - **Wave function**, $\varphi$ : 전자의 상태를 나타내는 함수
@@ -27,7 +29,10 @@ $$\hat{H}\varphi=E\varphi$$
 
 - 하지만 정확한 해를 구하기 어렵다.
 - Born Oppenheimer Approximation을 적용한다.
-- 원자핵과 전자는 질량 차이가 크기 때문에 움직임을 따로 해석 가능하다.
+
+!!! definition "정의: Born-Oppenheimer Approximation"
+
+    원자핵과 전자는 질량 차이가 크기 때문에 움직임을 따로 해석 가능하다.
 
     $$m_N \gg m_e:\ \varphi \to \varphi_N \ast \varphi_e$$
 
