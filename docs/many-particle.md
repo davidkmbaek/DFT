@@ -1,10 +1,29 @@
 # Many Particle Problem
 
+## Schrödinger Equation: 전자의 상태와 에너지를 구하는 식 { data-toc-label="Schrödinger Equation" }
+
+$$\hat{H}\varphi=E\varphi$$
+
+- 원자나 분자 안에 있는 전자의 상태와 에너지는 Schrödinger equation을 풀어서 구한다.
+- **Wave function**, $\varphi$ : 전자의 상태를 나타내는 함수
+    - 전자의 위치는 하나의 값으로 정해지지 않고, 각 위치에서 발견될 확률로만 알 수 있다.
+    - $|\varphi|^2$ 이 큰 위치일수록 전자가 발견될 확률이 높다.
+    - 일반화학에서 배우는 1s, 2s, 2p orbital은 수소 원자의 Schrödinger equation을 풀어서 얻은 wave function이다.
+- **Hamiltonian**, $\hat{H}$ : 전자의 운동에너지와 위치에너지를 나타내는 연산자
+    - 연산자는 함수에 적용하는 계산을 뜻한다. (예: 미분)
+    - 원자핵의 종류와 위치, 전자의 개수를 알면 $\hat{H}$ 를 쓸 수 있다.
+- **Energy**, $E$ : 전자가 그 상태에 있을 때의 에너지 (숫자)
+- 식을 푼다는 것은 $\hat{H}$ 가 주어졌을 때 식을 만족하는 $\varphi$ 와 $E$ 를 찾는 것이다.
+    - 식을 만족하는 $\varphi$ 와 $E$ 의 쌍은 여러 개이다.
+    - 그중 $E$ 가 가장 낮은 상태를 **ground state (바닥상태)** 라고 한다.
+- 수소 원자처럼 전자가 1개이면 정확한 해를 수식으로 구할 수 있다.
+- 전자가 2개 이상이면 전자끼리 서로 반발하기 때문에 정확한 해를 수식으로 구하기 어렵다. → **many-body problem (다체 문제)**
+
 ## Solving many particle problem in solids
 
 - Many-body Schrödinger equation의 해를 계산해야 한다.
 
-    $$i\hbar\frac{\partial}{\partial t}\varphi(r,t)=\hat{H}\varphi(r,t)$$
+    $$\hat{H}\varphi=E\varphi$$
 
 - 하지만 정확한 해를 구하기 어렵다.
 - Born Oppenheimer Approximation을 적용한다.
