@@ -39,9 +39,9 @@ Direct                 ← 좌표 방식 (Direct: 격자 벡터에 대한 비율
 0.5  0.5  0.5
 ```
 
-- 위 POSCAR를 VESTA로 표시한 구조 (주황색: Mg, 빨간색: O)
+- 위 POSCAR가 나타내는 구조 (주황색: Mg, 빨간색: O)
 
-    ![MgO conventional cell의 VESTA 구조 그림](images/mgo-poscar-vesta.png){ width="560" }
+    ![MgO conventional cell의 구조 그림](images/mgo-poscar-vesta.png){ width="560" }
 
 ## INCAR
 
