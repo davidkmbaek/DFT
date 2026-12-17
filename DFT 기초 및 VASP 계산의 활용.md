@@ -5,7 +5,7 @@
 ### Solving many particle problem in solids
 
 - 고체의 안정한 구조, 전기적 성질 등은 전자의 상태와 에너지에 따라 결정된다.
-- 이러한 성질을 계산으로 예측하려면 고체를 이루는 모든 원자핵과 전자에 대한 Schrödinger equation (many-body Schrödinger equation)을 풀어야 한다.
+- 이러한 성질을 계산으로 예측하려면 고체를 이루는 모든 원자핵과 전자에 대한 many-body Schrödinger equation을 풀어야 한다.
 
   $$\hat{H}\varphi=E\varphi$$
 
