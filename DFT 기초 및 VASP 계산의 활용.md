@@ -6,7 +6,7 @@
 
 - Many-body Schrödinger equation의 해를 계산해야 한다.
 
-  $$i\hbar\frac{\partial}{\partial t}\varphi(r,t)=\hat{H}\varphi(r,t)$$
+  $$\hat{H}\varphi=E\varphi$$
 
 - 하지만 정확한 해를 구하기 어렵다.
 - Born Oppenheimer Approximation을 적용한다.
