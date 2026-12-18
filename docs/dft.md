@@ -106,7 +106,7 @@ config:
     rankSpacing: 30
 ---
 flowchart LR
-    A["<b>Step 1</b><br/>초기 n(r) 설정"] --> B["<b>Step 2</b><br/>V(r) 계산<br/>Kohn‑Sham 방정식 풀기<br/>새로운 파동함수 φ<sub>i</sub> 도출"]
+    A["<b>Step 1</b><br/>초기 n(r) 설정"] --> B["<b>Step 2</b><br/>V(r) 계산<br/>Kohn‑Sham 방정식 풀기<br/>새로운 파동함수 <span style=font-family:MJXTEX-I>φ<sub>i</sub></span> 도출"]
     B --> C["<b>Step 3</b><br/>새로운 n(r) 도출"]
     C --> D["<b>Step 4</b><br/>Converged?"]
     D -->|"No"| B
