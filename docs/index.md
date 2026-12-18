@@ -34,6 +34,12 @@ hide:
 
     VASP 소개와 계산 가능한 물성, 입력 파일(POSCAR, INCAR, KPOINTS, POTCAR), 출력 파일
 
+- :material-console:{ .card-icon } <span class="card-step">4</span>
+
+    **[Linux 기초](linux.md)**
+
+    기본 컴퓨터 용어, 파일과 경로, 파일 관리와 내용 확인에 쓰는 기본 명령어
+
 </div>
 
 참고한 자료는 [참고문헌](references.md)에 있습니다.
