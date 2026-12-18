@@ -10,7 +10,7 @@ hide:
 
 밀도범함수이론(Density Functional Theory, DFT)의 기초와 VASP 계산의 활용을 공부하며 정리한 노트입니다.
 
-[처음부터 읽기 :material-arrow-right:](many-particle.md){ .md-button .md-button--primary }
+[처음부터 읽기](many-particle.md){ .md-button .md-button--primary }
 
 </div>
 
