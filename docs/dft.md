@@ -108,7 +108,7 @@ config:
 flowchart LR
     A["<b>Step 1</b><br/>초기 n(r) 설정"] --> B["<b>Step 2</b><br/>V(r) 계산<br/>Kohn‑Sham 방정식 풀기"]
     B --> C["<b>Step 3</b><br/>새로운 n(r) 도출"]
-    C --> D{{"<b>Step 4</b><br/>Converged?"}}
+    C --> D["<b>Step 4</b><br/>Converged?"]
     D -->|"No"| B
     D -->|"Yes"| E(["바닥상태<br/>전자밀도"])
 ```
