@@ -62,7 +62,7 @@ ls      -l    MgO
 | 명령어 | 설명 | 예시 | 예시 해석 |
 | --- | --- | --- | --- |
 | `mkdir` | 디렉터리(=폴더) 생성 | `mkdir MgO` | MgO라는 디렉터리(=폴더) 생성 |
-| `cp` | 복사 (`-r`: 디렉터리(=폴더) 복사) | `cp CONTCAR POSCAR` | CONTCAR를 POSCAR라는 이름으로 복사 (기존 POSCAR는 덮어씀) |
+| `cp` | 복사 (`-r`: 디렉터리(=폴더) 복사) | `cp CONTCAR POSCAR` | CONTCAR를 POSCAR라는 이름으로 복사 |
 | `mv` | 이동 또는 이름 변경 | `mv OUTCAR OUTCAR_old` | OUTCAR의 이름을 OUTCAR_old로 변경 |
 | `rm` | 삭제 (`-r`: 디렉터리(=폴더) 삭제) | `rm WAVECAR` | WAVECAR 삭제 |
 
@@ -77,7 +77,7 @@ ls      -l    MgO
 | `cat` | 파일 전체 출력 | `cat INCAR` | INCAR의 내용 전체 출력 |
 | `head` | 앞부분 출력 (`-n`: 줄 수) | `head -n 10 POSCAR` | POSCAR의 처음 10줄 출력 |
 | `tail` | 뒷부분 출력 (`-f`: 추가되는 내용 계속 보기) | `tail -f OSZICAR` | OSZICAR에 새로 추가되는 내용을 계속 출력 (`Ctrl` + `C`: 중단) |
-| `grep` | 특정 단어가 있는 줄만 출력 | `grep "TOTEN" OUTCAR` | OUTCAR에서 "TOTEN"이라는 문구가 있는 줄을 모두 찾아 출력 |
+| `grep` | 특정 단어가 있는 줄만 출력 | `grep "TOTEN" OUTCAR` | OUTCAR에서 TOTEN이라는 문구가 있는 줄을 모두 찾아 출력 |
 
 ### 파일 편집
 
@@ -95,6 +95,6 @@ ls      -l    MgO
 | `Tab` | 파일 이름이나 명령어 자동 완성 | | |
 | `↑` / `↓` | 이전에 입력한 명령어 불러오기 | | |
 | `Ctrl` + `C` | 실행 중인 명령어 중단 | | |
-| `>` | 출력 결과를 파일로 저장 | `grep "TOTEN" OUTCAR > energy.txt` | OUTCAR에서 "TOTEN"이라는 문구가 있는 줄을 찾아 화면 대신 energy.txt에 저장 |
-| <code>&#124;</code> | 앞 명령어의 결과를 뒤 명령어로 전달 | <code>grep "TOTEN" OUTCAR &#124; tail -n 1</code> | OUTCAR에서 "TOTEN"이라는 문구가 있는 줄을 찾은 뒤, 그중 마지막 한 줄만 출력 |
+| `>` | 출력 결과를 파일로 저장 | `grep "TOTEN" OUTCAR > energy.txt` | OUTCAR에서 TOTEN이라는 문구가 있는 줄을 찾아 화면 대신 energy.txt에 저장 |
+| <code>&#124;</code> | 앞 명령어의 결과를 뒤 명령어로 전달 | <code>grep "TOTEN" OUTCAR &#124; tail -n 1</code> | OUTCAR에서 TOTEN이라는 문구가 있는 줄을 찾은 뒤, 그중 마지막 한 줄만 출력 |
 
