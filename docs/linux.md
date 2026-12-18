@@ -37,10 +37,6 @@
 | `..` | 한 단계 위 디렉터리(=폴더) |
 | `*` | 아무 문자나 (예: `*.vasp`: `.vasp`로 끝나는 모든 파일) |
 
-!!! note "참고"
-
-    Linux는 대소문자를 구분한다. `POSCAR`와 `poscar`는 서로 다른 파일이다.
-
 ## 명령어 형식
 
 ```text
@@ -50,7 +46,6 @@ ls      -l    MgO
 
 - **옵션**: `-`로 시작하며 명령어의 동작을 바꾼다.
 - **대상**: 명령어를 적용할 파일이나 디렉터리(=폴더)
-- 명령어 사용법은 `명령어 --help` 또는 `man 명령어`로 확인한다.
 
 ## 기본 명령어
 
@@ -80,10 +75,9 @@ ls      -l    MgO
 | 명령어 | 설명 | 예시 | 예시 해석 |
 | --- | --- | --- | --- |
 | `cat` | 파일 전체 출력 | `cat INCAR` | INCAR의 내용 전체 출력 |
-| `less` | 긴 파일을 한 화면씩 보기 (`q`: 종료) | `less OUTCAR` | OUTCAR를 한 화면씩 넘기며 보기 |
 | `head` | 앞부분 출력 (`-n`: 줄 수) | `head -n 10 POSCAR` | POSCAR의 처음 10줄 출력 |
 | `tail` | 뒷부분 출력 (`-f`: 추가되는 내용 계속 보기) | `tail -f OSZICAR` | OSZICAR에 새로 추가되는 내용을 계속 출력 (`Ctrl` + `C`: 중단) |
-| `grep` | 특정 단어가 있는 줄만 출력 | `grep "TOTEN" OUTCAR` | OUTCAR에서 TOTEN이 들어 있는 줄만 출력 |
+| `grep` | 특정 단어가 있는 줄만 출력 | `grep "TOTEN" OUTCAR` | OUTCAR에서 TOTEN(계산된 전체 에너지)이 들어 있는 줄을 모두 찾아 출력. 계산 중 에너지가 기록될 때마다 한 줄씩 생기므로 여러 줄이 나오며, 마지막 줄이 가장 최근 에너지이다. |
 
 ### 파일 편집
 
@@ -101,6 +95,6 @@ ls      -l    MgO
 | `Tab` | 파일 이름이나 명령어 자동 완성 | | |
 | `↑` / `↓` | 이전에 입력한 명령어 불러오기 | | |
 | `Ctrl` + `C` | 실행 중인 명령어 중단 | | |
-| `>` | 출력 결과를 파일로 저장 | `grep "TOTEN" OUTCAR > energy.txt` | OUTCAR에서 TOTEN이 들어 있는 줄을 찾아 화면 대신 energy.txt에 저장 (기존 energy.txt는 덮어씀) |
+| `>` | 출력 결과를 파일로 저장 | `grep "TOTEN" OUTCAR > energy.txt` | OUTCAR에서 TOTEN이 들어 있는 줄을 찾아 화면 대신 energy.txt에 저장 |
 | <code>&#124;</code> | 앞 명령어의 결과를 뒤 명령어로 전달 | <code>grep "TOTEN" OUTCAR &#124; tail -n 1</code> | OUTCAR에서 TOTEN이 들어 있는 줄을 찾은 뒤, 그중 마지막 한 줄만 출력 |
 
