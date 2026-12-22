@@ -19,6 +19,11 @@
   border-top: 0.05rem solid var(--md-default-fg-color--lightest);
 }
 
+/* 밝은 화면에서는 기본 구분선 색이 너무 옅어서 더 진하게 */
+[data-md-color-scheme="default"] .md-typeset h2 {
+  border-top-color: rgba(0, 0, 0, 0.2);
+}
+
 /* 페이지 제목 바로 아래의 첫 번째 큰 제목에는 구분선을 넣지 않음 */
 .md-typeset h1 + h2 {
   margin-top: 1.6em;
