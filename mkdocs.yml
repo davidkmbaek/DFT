@@ -76,6 +76,7 @@ extra_css:
 
 extra_javascript:
   - javascripts/mathjax.js
+  - javascripts/structure-viewer.js  # POSCAR 3D 구조 (3Dmol.js)
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
 # 참고용 PDF가 실수로 docs/에 들어가도 사이트에는 포함되지 않도록 한다.

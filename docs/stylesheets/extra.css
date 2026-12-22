@@ -48,6 +48,55 @@
   min-width: 38rem;
 }
 
+/* ---------- 3D 구조 ---------- */
+.md-typeset .structure-viewer {
+  max-width: 28rem;
+  margin: 1em auto;
+  text-align: center;
+}
+
+.md-typeset .structure-viewer__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  cursor: grab;
+  border: 0.05rem solid var(--md-default-fg-color--lightest);
+  border-radius: 0.4rem;
+  touch-action: none;
+}
+
+.md-typeset .structure-viewer__stage:active {
+  cursor: grabbing;
+}
+
+.md-typeset .structure-viewer__controls {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: center;
+  margin-top: 0.6rem;
+}
+
+.md-typeset .structure-viewer__controls button {
+  padding: 0.3em 1em;
+  font-size: 0.8em;
+  color: var(--md-default-fg-color--light);
+  cursor: pointer;
+  border: 0.05rem solid var(--md-default-fg-color--lighter);
+  border-radius: 1rem;
+}
+
+.md-typeset .structure-viewer__controls button:hover,
+.md-typeset .structure-viewer__controls button[aria-pressed="true"] {
+  color: var(--md-accent-fg-color);
+  border-color: var(--md-accent-fg-color);
+}
+
+.md-typeset .structure-viewer__hint {
+  margin: 0.4em 0 0;
+  font-size: 0.75em;
+  color: var(--md-default-fg-color--light);
+}
+
 /* ---------- 색 ---------- */
 :root {
   --dft-navy: #232b55;
