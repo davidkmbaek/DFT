@@ -164,7 +164,7 @@
       viewer.rotate(-90, "vx");
       viewer.rotate(-25, "vy");
       viewer.rotate(15, "vx");
-      viewer.zoom(0.9);
+      viewer.zoom(1.05); // 어느 방향으로 돌려도 잘리지 않는 크기
       viewer.render();
       var home = viewer.getView();
 

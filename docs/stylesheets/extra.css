@@ -51,14 +51,19 @@
 /* ---------- 3D 구조 ---------- */
 .md-typeset .structure-viewer {
   max-width: 28rem;
-  margin: 1em auto;
+  margin: 0.4em auto 1em;
   text-align: center;
+}
+
+/* 구조 설명 문장과 3D 구조 사이 간격을 좁힘 */
+.md-typeset p:has(+ .structure-viewer) {
+  margin-bottom: 0;
 }
 
 .md-typeset .structure-viewer__stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: 5 / 4;
   cursor: grab;
   border: 0.05rem solid var(--md-default-fg-color--lightest);
   border-radius: 0.4rem;
