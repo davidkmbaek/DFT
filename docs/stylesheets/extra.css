@@ -237,5 +237,14 @@
   margin-top: -1rem;
   font-size: 0.5rem;
   line-height: 1.6;
-  color: var(--md-default-fg-color--light);
+  color: var(--md-default-fg-color);
+}
+
+/* 약자 풀이 안의 명령어는 회색 상자 없이 글꼴만 코드체로 */
+.md-typeset .cmd-full code {
+  padding: 0;
+  font-size: 1em;
+  color: inherit;
+  background-color: transparent;
+  box-shadow: none;
 }
