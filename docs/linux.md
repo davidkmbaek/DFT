@@ -59,9 +59,7 @@ ls      -l    MgO
 | `ls` | 파일 목록 출력 (`-l`: 자세히, `-a`: 숨김 파일 포함) | `ls`<br>`ls -l` | 현재 디렉터리(=폴더)의 파일 목록 출력<br>현재 디렉터리(=폴더)의 파일 목록을 크기, 수정 시간과 함께 출력 |
 | `cd` | 디렉터리(=폴더) 이동 | `cd MgO`<br>`cd ..`<br>`cd ~` | MgO 디렉터리(=폴더)로 이동<br>한 단계 위 디렉터리(=폴더)로 이동<br>홈 디렉터리(=폴더)로 이동 |
 
-<p class="cmd-full"><code>pwd</code>: <b>p</b>rint <b>w</b>orking <b>d</b>irectory<br>
-<code>ls</code>: <b>l</b>i<b>s</b>t<br>
-<code>cd</code>: <b>c</b>hange <b>d</b>irectory</p>
+<p class="cmd-full"><code>pwd</code>: <b>p</b>rint <b>w</b>orking <b>d</b>irectory · <code>ls</code>: <b>l</b>i<b>s</b>t · <code>cd</code>: <b>c</b>hange <b>d</b>irectory</p>
 
 ### 파일과 디렉터리(=폴더) 관리
 
@@ -72,10 +70,7 @@ ls      -l    MgO
 | `mv` | 이동 또는 이름 변경 | `mv OUTCAR OUTCAR_old` | OUTCAR의 이름을 OUTCAR_old로 변경 |
 | `rm` | 삭제 (`-r`: 디렉터리(=폴더) 삭제) | `rm WAVECAR` | WAVECAR 삭제 |
 
-<p class="cmd-full"><code>mkdir</code>: <b>m</b>a<b>k</b>e <b>dir</b>ectory<br>
-<code>cp</code>: <b>c</b>o<b>p</b>y<br>
-<code>mv</code>: <b>m</b>o<b>v</b>e<br>
-<code>rm</code>: <b>r</b>e<b>m</b>ove</p>
+<p class="cmd-full"><code>mkdir</code>: <b>m</b>a<b>k</b>e <b>dir</b>ectory · <code>cp</code>: <b>c</b>o<b>p</b>y · <code>mv</code>: <b>m</b>o<b>v</b>e · <code>rm</code>: <b>r</b>e<b>m</b>ove</p>
 
 !!! warning "주의"
 
@@ -90,8 +85,7 @@ ls      -l    MgO
 | `tail` | 뒷부분 출력 (`-n`: 줄 수, `-f`: 추가되는 내용 계속 보기) | `tail OSZICAR`<br>`tail -f OSZICAR` | OSZICAR의 마지막 10줄 출력 (기본값)<br>OSZICAR에 새로 추가되는 내용을 계속 출력 (`Ctrl` + `C`: 중단) |
 | `grep` | 특정 단어가 있는 줄만 출력 | `grep "TOTEN" OUTCAR` | OUTCAR에서 TOTEN이라는 문구가 있는 줄을 모두 찾아 출력 |
 
-<p class="cmd-full"><code>cat</code>: con<b>cat</b>enate (이어 붙이다)<br>
-<code>grep</code>: <b>g</b>lobal <b>r</b>egular <b>e</b>xpression <b>p</b>rint</p>
+<p class="cmd-full"><code>cat</code>: con<b>cat</b>enate (이어 붙이다) · <code>grep</code>: <b>g</b>lobal <b>r</b>egular <b>e</b>xpression <b>p</b>rint</p>
 
 ### 파일 편집
 
@@ -100,8 +94,7 @@ ls      -l    MgO
 | `vi` / `vim` | 터미널에서 쓰는 텍스트 편집기 | `vi INCAR` | INCAR를 vi로 열어 편집 |
 | `nano` | 사용법이 간단한 텍스트 편집기 | `nano INCAR` | INCAR를 nano로 열어 편집 |
 
-<p class="cmd-full"><code>vi</code>: <b>vi</b>sual<br>
-<code>vim</code>: <b>v</b>i <b>im</b>proved</p>
+<p class="cmd-full"><code>vi</code>: <b>vi</b>sual · <code>vim</code>: <b>v</b>i <b>im</b>proved</p>
 
 vi 기본 사용법: `i` 입력 모드 → `Esc` 명령 모드 → `:wq` 저장 후 종료, `:q!` 저장하지 않고 종료
 
@@ -110,7 +103,7 @@ vi 기본 사용법: `i` 입력 모드 → `Esc` 명령 모드 → `:wq` 저장 
 | 기능 | 설명 | 예시 | 예시 해석 |
 | --- | --- | --- | --- |
 | `Tab` | 파일 이름이나 명령어 자동 완성 | | |
-| `↑` / `↓` | 이전에 입력한 명령어 불러오기 | `↑`<br>`↓` | 바로 전에 입력한 명령어 불러오기 (누를 때마다 한 단계씩 더 이전 명령어)<br>`↑`로 거슬러 올라간 상태에서 한 단계씩 더 최근 명령어로 돌아오기 |
+| `↑` / `↓` | 이전에 입력한 명령어 불러오기 | `↑`<br>`↓` | 누를 때마다 한 단계씩 이전 명령어 불러오기<br>`↑`로 거슬러 올라간 상태에서 한 단계씩 더 최근 명령어로 돌아오기 |
 | `Ctrl` + `C` | 실행 중인 명령어 중단 | | |
 | `>` | 출력 결과를 파일로 저장 | `grep "TOTEN" OUTCAR > energy.txt` | OUTCAR에서 TOTEN이라는 문구가 있는 줄을 찾아 화면 대신 energy.txt에 저장 |
 | <code>&#124;</code> | 앞 명령어의 결과를 뒤 명령어로 전달 | <code>grep "TOTEN" OUTCAR &#124; tail -n 1</code> | OUTCAR에서 TOTEN이라는 문구가 있는 줄을 찾은 뒤, 그중 마지막 한 줄만 출력 |

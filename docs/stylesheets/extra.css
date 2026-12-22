@@ -232,9 +232,10 @@
 }
 
 /* 표 바로 아래에 작게 쓰는 명령어 약자 풀이 */
+/* 표 아래 여백(1em + 0.5em)을 거의 없애 표에 바로 붙임 */
 .md-typeset .cmd-full {
-  margin-top: -0.6em;
-  font-size: 0.6rem;
+  margin-top: -1rem;
+  font-size: 0.5rem;
   line-height: 1.6;
   color: var(--md-default-fg-color--light);
 }
