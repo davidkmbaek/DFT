@@ -230,3 +230,11 @@
   inset: 0;
   content: "";
 }
+
+/* 표 바로 아래에 작게 쓰는 명령어 약자 풀이 */
+.md-typeset .cmd-full {
+  margin-top: -0.6em;
+  font-size: 0.6rem;
+  line-height: 1.6;
+  color: var(--md-default-fg-color--light);
+}
