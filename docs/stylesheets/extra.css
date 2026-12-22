@@ -48,11 +48,6 @@
   min-width: 38rem;
 }
 
-/* 앞 문장에 딸린 목록을 하위 목록 한 단계만큼 더 들여씀 */
-.md-typeset .indent-list {
-  margin-left: 1.25em;
-}
-
 /* ---------- 색 ---------- */
 :root {
   --dft-navy: #232b55;

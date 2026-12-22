@@ -143,8 +143,6 @@ flowchart LR
 
 $V_H(r)$ 은 전자 간 반발력을 평균으로만 계산한다. 여기서 빠진 효과를 $E_{xc}$ 로 반영한다.
 
-<div class="indent-list" markdown>
-
 - **Exchange**: spin이 같은 전자들이 같은 위치에 있을 수 없어서 생기는 효과 (Pauli exclusion principle)
 - **Correlation**: 전자들이 서로 반발하여 피해 다니기 때문에 생기는 효과
 - **Hartree-Fock method** (wave function을 계산하는 기본적인 방법)와 DFT의 비교
@@ -153,8 +151,6 @@ $V_H(r)$ 은 전자 간 반발력을 평균으로만 계산한다. 여기서 빠
     | --- | --- | --- |
     | Hartree-Fock | 정확하게 계산 | 반영하지 않음 |
     | DFT | 근사 | 근사 |
-
-</div>
 
 ### LDA (Local Density Approximation)
 
@@ -192,10 +188,6 @@ LDA보다 많은 정보를 사용하지만 항상 더 정확한 것은 아니다
 
 ### DFT가 정확하지 않은 경우
 
-<div class="indent-list" markdown>
-
 - **Excited state (들뜬 상태)**: Hohenberg-Kohn 정리는 ground state에 대한 정리이다. 들뜬 상태도 계산할 수는 있지만 바닥상태만큼의 이론적 근거는 없다.
 - **Band gap**: 반도체와 절연체의 band gap을 실제보다 작게 계산한다. 표준 functional에서는 1 eV가 넘는 오차도 흔하다.
 - **van der Waals 상호작용**: 멀리 떨어진 전자들 사이의 correlation (long-range correlation) 때문에 생기는 약한 인력으로, LDA와 GGA는 이를 제대로 반영하지 못한다.
-
-</div>
