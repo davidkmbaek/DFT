@@ -61,10 +61,7 @@ $E_{known}[\lbrace\varphi_i\rbrace]$ : 수식으로 쓸 수 있는 항 (알려�
 
 $E_{xc}[\lbrace\varphi_i\rbrace]$ (Exchange-correlation functional): 양자역학적 상호작용을 반영 (알려지지 않은 값 → 근사 필요)
 
-XC-functional에 대한 간단한 근사 방법
-
-- LDA (Local Density Approximation)
-- GGA (Generalized Gradient Approximation)
+자세한 내용은 아래 [Exchange-Correlation Functional](#exchange-correlation-functional)에서 다룬다.
 
 ## Kohn-Sham Equation: 앞선 가정과 정리를 반영한 식 { data-toc-label="Kohn-Sham Equation" }
 
@@ -144,7 +141,7 @@ flowchart LR
 
     DFT 계산에서는 최외각 전자를 주요하게 다루기 때문에, 최외각 전자를 제외한 나머지 원자핵 + 안쪽 전자를 'ion'으로 구분하여 표현한다.
 
-## Exchange-Correlation Functional: 근사가 필요한 항 { data-toc-label="Exchange-Correlation Functional" }
+## Exchange-Correlation Functional: 근사가 필요한 항 { #exchange-correlation-functional data-toc-label="Exchange-Correlation Functional" }
 
 ### Exchange와 Correlation { #exchange-correlation }
 
